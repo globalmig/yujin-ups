@@ -16,7 +16,7 @@ const lineup = [
     title: "삼상 / 단상 UPS",
     range: "0 ~ 50kVA",
     desc: "확장성, 이중화 지원",
-    image: "/image/products/spt-3000.png",
+    image: "/image/products/UPS-3상380V-단상220V(50KVA).png",
     href: "/products/three-single-ups",
   },
   {

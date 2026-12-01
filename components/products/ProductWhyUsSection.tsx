@@ -46,7 +46,8 @@ const stats = [
 ];
 
 export default function ProductWhyUsSection({ categoryId }: { categoryId?: string }) {
-  const productLabel = categoryId === "avr" ? "AVR을" : "UPS를";
+  const productLabel =
+    categoryId === "avr" ? "AVR을" : categoryId === "frequency" ? "NFS를" : "UPS를";
 
   return (
     <section className="py-16 md:py-30 bg-white">

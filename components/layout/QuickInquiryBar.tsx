@@ -51,6 +51,7 @@ export default function QuickInquiryBar() {
         placeholder="상호명 또는 담당자 이름"
         aria-label="상호명 또는 담당자 이름"
         maxLength={100}
+        suppressHydrationWarning
         className="w-full border border-white/15 bg-white text-ink placeholder-muted rounded px-3 py-2 text-sm outline-none focus:border-blue focus-visible:ring-2 focus-visible:ring-blue/20 sm:w-48"
       />
       <input
@@ -63,10 +64,12 @@ export default function QuickInquiryBar() {
         placeholder="연락처"
         aria-label="연락처"
         maxLength={20}
+        suppressHydrationWarning
         className="w-full border border-white/15 bg-white text-ink placeholder-muted rounded px-3 py-2 text-sm outline-none focus:border-blue focus-visible:ring-2 focus-visible:ring-blue/20 sm:w-40"
       />
       <button
         type="submit"
+        suppressHydrationWarning
         className="shrink-0 inline-flex items-center justify-center min-h-10 bg-blue text-white px-6 rounded text-sm font-bold transition-colors hover:bg-blue-dark"
       >
         문의하기
@@ -130,7 +133,7 @@ export default function QuickInquiryBar() {
 
         {/* PC/태블릿: 이름·연락처 입력 후 바로 접수 */}
         <form onSubmit={handleSubmit} className="hidden sm:block">
-          <div className="max-w-300 mx-auto px-4 py-5 flex items-center gap-3">
+          <div className="max-w-300 mx-auto px-4 py-5 flex items-center justify-center gap-3">
             <span className="text-xl font-bold text-white shrink-0 whitespace-nowrap">간편 문의</span>
             {formFields}
           </div>

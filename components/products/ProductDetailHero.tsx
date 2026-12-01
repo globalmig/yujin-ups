@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
@@ -31,7 +33,7 @@ function ShieldIcon() {
 const icons = { clock: ClockIcon, activity: ActivityIcon, shield: ShieldIcon } as const;
 
 export default function ProductDetailHero({ categoryId }: { categoryId: string }) {
-  const { eyebrow, title, description, highlights, ioType, capacityRange, heroImage, catalogHref } =
+  const { eyebrow, title, description, highlights, ioType, capacityRange, heroImage, catalogHref, catalogEnHref } =
     productContentMap[categoryId].hero;
   const iconKeys: (keyof typeof icons)[] = ["clock", "activity", "shield"];
 
@@ -111,12 +113,17 @@ export default function ProductDetailHero({ categoryId }: { categoryId: string }
                 이 모델로 견적 문의
                 <span aria-hidden="true">›</span>
               </Link>
-              <Link
+              <a
                 href="#specs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("specs")?.scrollIntoView({ behavior: "smooth" });
+                  window.history.replaceState(null, "", "#specs");
+                }}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border border-white/30 text-white px-5 py-2.5 md:px-6 md:py-3 rounded-full text-sm font-bold hover:bg-white/10 transition-colors"
               >
                 제원표 보기
-              </Link>
+              </a>
               {catalogHref && (
                 <Link
                   href={catalogHref}
@@ -124,7 +131,17 @@ export default function ProductDetailHero({ categoryId }: { categoryId: string }
                   rel="noopener noreferrer"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border border-white/30 text-white px-5 py-2.5 md:px-6 md:py-3 rounded-full text-sm font-bold hover:bg-white/10 transition-colors"
                 >
-                  카탈로그 PDF
+                  {catalogEnHref ? "카탈로그 PDF (국문)" : "카탈로그 PDF"}
+                </Link>
+              )}
+              {catalogEnHref && (
+                <Link
+                  href={catalogEnHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border border-white/30 text-white px-5 py-2.5 md:px-6 md:py-3 rounded-full text-sm font-bold hover:bg-white/10 transition-colors"
+                >
+                  Catalog PDF (EN)
                 </Link>
               )}
             </div>

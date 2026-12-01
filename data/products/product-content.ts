@@ -26,6 +26,7 @@ export interface ProductContent {
     capacityRange?: string;
     heroImage?: string;
     catalogHref?: string;
+    catalogEnHref?: string;
   };
   featureBar: ProductFeatureBarItem[];
   image: string;
@@ -52,6 +53,7 @@ export const productContentMap: Record<string, ProductContent> = {
       capacityRange: "3~15kVA",
       heroImage: "/image/products/single-ups-feature.png",
       catalogHref: "/catalogs/spt-301k-catalog.pdf",
+      catalogEnHref: "/catalogs/spt-301k-catalog-en.pdf",
     },
     featureBar: [
       { icon: "shield", title: "Pure On-Line 더블컨버전", desc: "IGBT 인버터 기반 순수 온라인 방식으로 안정적인 정현파 출력" },
@@ -89,7 +91,7 @@ export const productContentMap: Record<string, ProductContent> = {
       ],
       ioType: "삼상 입력 · 단상 출력",
       capacityRange: "10~30kVA",
-      heroImage: "/image/products/spt-3000.png",
+      heroImage: "/image/products/UPS-3상380V-단상220V(50KVA).png",
       catalogHref: "/catalogs/spt-3000-catalog.pdf",
     },
     featureBar: [
@@ -98,7 +100,7 @@ export const productContentMap: Record<string, ProductContent> = {
       { icon: "server", title: "병렬 운전 최대 6대", desc: "용량 증설이 자유로운 모듈형 설계" },
       { icon: "clock", title: "자가 진단 & 스마트 팬 제어", desc: "축전지 자가 진단 테스트와 온도별 스마트 팬 제어" },
     ],
-    image: "/image/products/UPS-3상380V-단상220V(50KVA).png",
+    image: "/image/products/spt-3000.png",
     features: {
       description: "삼상 입력 · 단상 출력 구조의 On-Line 이중변환 UPS로, 순수 정현파 출력과 배터리·통신 관리 기능을 폭넓게 지원합니다.",
       items: [
