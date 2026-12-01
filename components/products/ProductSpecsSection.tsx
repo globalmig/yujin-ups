@@ -6,11 +6,8 @@ import { productSpecsMap } from "@/data/products/product-specs";
 
 interface ProductSpecsSectionProps {
   categoryId: string;
-  /** productSpecsMap 조회 키. 생략 시 categoryId를 그대로 사용 */
   specKey?: string;
-  /** 섹션 제목을 직접 지정 (생략 시 "{제품명} 제품 사양") */
   titleOverride?: string;
-  /** 사양표 위에 표시할 추가 콘텐츠 (예: 타입별 제품 이미지 그리드) */
   beforeTable?: React.ReactNode;
 }
 

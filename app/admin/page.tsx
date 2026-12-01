@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import type { ContactSubmission } from "@/lib/contacts";
 import type { InquirySubmission } from "@/lib/inquiries";
-import type { QuickInquirySubmission } from "@/lib/quick-inquiries";
 
 const PRODUCT_LABELS: Record<string, string> = {
   ups: "UPS",
@@ -15,31 +14,27 @@ const PRODUCT_LABELS: Record<string, string> = {
 
 const PAGE_SIZE = 12;
 
-type InquiryKind = "quote" | "general" | "quick";
+type InquiryKind = "quote" | "general";
 
 const TYPE_LABELS: Record<InquiryKind, string> = {
   quote: "견적문의",
   general: "일반문의",
-  quick: "간편문의",
 };
 
 const TYPE_BADGE_STYLES: Record<InquiryKind, string> = {
   quote: "bg-[#e8eef8] text-[#1a4fa0]",
   general: "bg-emerald-50 text-emerald-700",
-  quick: "bg-amber-50 text-amber-700",
 };
 
 const FILTERS: { value: "all" | InquiryKind; label: string }[] = [
   { value: "all", label: "전체" },
   { value: "general", label: "고객지원 (일반문의)" },
-  { value: "quick", label: "간편문의" },
   { value: "quote", label: "견적문의" },
 ];
 
 type AnyInquiry =
   | { kind: "quote"; id: string; created_at: string; data: ContactSubmission }
-  | { kind: "general"; id: string; created_at: string; data: InquirySubmission }
-  | { kind: "quick"; id: string; created_at: string; data: QuickInquirySubmission };
+  | { kind: "general"; id: string; created_at: string; data: InquirySubmission };
 
 interface StoredSession {
   token: string;
@@ -60,27 +55,25 @@ export default function AdminPage() {
     setLoading(true);
     setError("");
     const headers = { Authorization: `Bearer ${sessionToken}` };
-    const [contactsRes, inquiriesRes, quickRes] = await Promise.all([
+    const [contactsRes, inquiriesRes] = await Promise.all([
       fetch("/api/admin/contacts", { headers }),
       fetch("/api/admin/inquiries", { headers }),
-      fetch("/api/admin/quick-inquiries", { headers }),
     ]);
     setLoading(false);
 
-    if ([contactsRes, inquiriesRes, quickRes].some((r) => r.status === 401)) {
+    if ([contactsRes, inquiriesRes].some((r) => r.status === 401)) {
       setError("로그인이 필요합니다.");
       sessionStorage.removeItem("admin_session");
       setToken(null);
       return;
     }
 
-    const [contacts, inquiries, quick]: [ContactSubmission[], InquirySubmission[], QuickInquirySubmission[]] =
-      await Promise.all([contactsRes.json(), inquiriesRes.json(), quickRes.json()]);
+    const [contacts, inquiries]: [ContactSubmission[], InquirySubmission[]] =
+      await Promise.all([contactsRes.json(), inquiriesRes.json()]);
 
     const merged: AnyInquiry[] = [
       ...contacts.map((data) => ({ kind: "quote" as const, id: data.id, created_at: data.created_at, data })),
       ...inquiries.map((data) => ({ kind: "general" as const, id: data.id, created_at: data.created_at, data })),
-      ...quick.map((data) => ({ kind: "quick" as const, id: data.id, created_at: data.created_at, data })),
     ].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
     setItems(merged);
@@ -126,7 +119,6 @@ export default function AdminPage() {
   const DELETE_ENDPOINTS: Record<InquiryKind, string> = {
     quote: "/api/admin/contacts",
     general: "/api/admin/inquiries",
-    quick: "/api/admin/quick-inquiries",
   };
 
   const handleDelete = async (item: AnyInquiry) => {
@@ -266,12 +258,6 @@ export default function AdminPage() {
                         {item.data.company && <span className="text-sm text-gray-600">{item.data.company}</span>}
                       </>
                     )}
-                    {item.kind === "quick" && (
-                      <>
-                        <span className="font-semibold text-gray-800">{item.data.name}</span>
-                        <span className="text-sm text-gray-600">{item.data.tel}</span>
-                      </>
-                    )}
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
                     <span className="text-xs text-gray-600">{formatDate(item.created_at)}</span>
@@ -320,12 +306,6 @@ export default function AdminPage() {
                           <span className="font-medium text-gray-600 mr-2">문의내용</span>
                           <span className="whitespace-pre-wrap">{item.data.message}</span>
                         </div>
-                      </>
-                    )}
-                    {item.kind === "quick" && (
-                      <>
-                        <Row label="상호명/담당자" value={item.data.name} />
-                        <Row label="연락처" value={item.data.tel} />
                       </>
                     )}
                   </div>

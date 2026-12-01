@@ -7,7 +7,6 @@ import { deliveryRecords, type DeliveryField } from "@/data/deliveries/delivery-
 const fields: DeliveryField[] = ["교육", "산업·기업", "공공·연구", "의료"];
 const PAGE_SIZE = 10;
 
-/** 분야별로 번갈아 섞어서, 특정 분야(예: 교육)가 앞쪽에 몰리지 않고 고르게 노출되도록 함 */
 function interleaveByField(records: typeof deliveryRecords): typeof deliveryRecords {
   const buckets = fields.map((field) => records.filter((r) => r.field === field));
   const result: typeof deliveryRecords = [];

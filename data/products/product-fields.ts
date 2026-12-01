@@ -1,8 +1,3 @@
-// 출처: 제품별 카탈로그의 "적용 분야" 문구를 정리
-// 카탈로그가 아직 없는 카테고리는 productFieldsMap에 항목을 추가하지 않으며,
-// 이 경우 ProductFieldsSection은 공통 기본 목록으로 대체 표시합니다.
-// 공공기관 항목은 전용 사진이 준비되기 전까지 사용하는 임시 이미지입니다.
-
 export type ProductFieldIcon = "server" | "network" | "industrial" | "computerRoom" | "public" | "datacenter" | "critical";
 
 export interface ProductField {

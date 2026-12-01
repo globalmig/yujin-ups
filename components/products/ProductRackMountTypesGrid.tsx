@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-// 누끼(배경 제거) 작업 전 원본 이미지를 임시로 그리드 배치 (docs/제품 카다로그/PC 서버용 UPS.pdf 3p 참고)
 const rackMountTypes = [
   {
     capacity: "1KVA",

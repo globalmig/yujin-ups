@@ -4,7 +4,6 @@ import { productTowerTypeMap } from "@/data/products/product-tower-type";
 
 interface ProductTowerTypeSectionProps {
   categoryId: string;
-  /** productTowerTypeMap 조회 키. 생략 시 categoryId를 그대로 사용 */
   towerKey?: string;
 }
 

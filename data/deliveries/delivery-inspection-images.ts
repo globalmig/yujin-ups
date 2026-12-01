@@ -1,6 +1,3 @@
-// 출처: docs/납품검수확인서(전체)-1.pdf 에서 추출한 확인서 이미지
-// 키: certNo (확인서 번호), 값: public/image/projects 내 파일명
-
 export const deliveryInspectionImages: Record<string, string> = {
   "001": "대우트럼프월드2차.png",
   "002": "화성시 수질복원센터.png",

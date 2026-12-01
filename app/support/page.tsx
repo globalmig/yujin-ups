@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import Container from "@/components/layout/Container";
@@ -86,7 +87,9 @@ export default function SupportPage() {
       <section className="py-16 md:py-30 bg-white">
         <Container className="max-w-275">
           <SectionTitle eyebrow="GENERAL INQUIRY" title="일반 문의" description="견적 외 궁금한 점이나 요청 사항을 남겨주시면 담당자가 확인 후 답변드립니다." />
-          <InquiryForm />
+          <Suspense fallback={null}>
+            <InquiryForm />
+          </Suspense>
         </Container>
       </section>
 

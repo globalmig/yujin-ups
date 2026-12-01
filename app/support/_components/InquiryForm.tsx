@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 const INITIAL_FORM = {
   company: "",
@@ -18,10 +19,26 @@ type FormState = typeof INITIAL_FORM;
 const TEL_FIELDS = new Set(["tel1", "tel2", "tel3"]);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function splitTel(tel: string): [string, string, string] {
+  const digits = tel.replace(/\D/g, "");
+  const tel3 = digits.slice(-4);
+  const tel2 = digits.slice(-8, -4);
+  const tel1 = digits.slice(0, -8).slice(-4);
+  return [tel1, tel2, tel3];
+}
+
 export default function InquiryForm() {
+  const searchParams = useSearchParams();
+  const nameParam = searchParams.get("name")?.trim() || "";
+  const telParam = searchParams.get("tel")?.trim() || "";
+
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<FormState>(() => {
+    if (!nameParam && !telParam) return INITIAL_FORM;
+    const [tel1, tel2, tel3] = splitTel(telParam);
+    return { ...INITIAL_FORM, name: nameParam, tel1, tel2, tel3 };
+  });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;

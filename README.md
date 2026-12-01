@@ -122,13 +122,11 @@ lib/
 이미지 경로는 `lib/products.ts`의 `productImageMap`에서 폴더명과 파일명 배열로 관리합니다.
 
 ```ts
-// lib/products.ts
 productImageMap["battery-es"] = {
   folder: "ES-Series_battery-es",
   images: ["1_product-profile.png", "2_product-intro.png", ...],
 };
 
-// 이미지 URL 조합
 getImageSrc(folder, filename) → `/image/products/${folder}/${filename}`
 ```
 

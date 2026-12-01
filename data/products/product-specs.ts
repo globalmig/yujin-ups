@@ -1,15 +1,10 @@
-// 출처: public/image/products/<folder>/ 내 제품 기술 사양·제원 이미지(tech-specs, specifications)의 실제 수치를 정리
-// 대상 카테고리는 lib/products.ts의 categories / productImageMap과 1:1로 대응됨
-
 export interface ProductSpecRow {
   label: string;
   values: string[];
 }
 
 export interface ProductSpecGroup {
-  /** 좌측 세로 병합(rowSpan) 그룹 라벨 (예: "입력", "출력", "크기"). 생략 시 항목 라벨 셀이 그룹 열까지 가로 병합됨 */
   label?: string;
-  /** 그룹들 묶음 위에 표시되는 전체 폭 구분 밴드 (예: "전기적 특성", "성능") */
   band?: string;
   rows: ProductSpecRow[];
 }
@@ -264,7 +259,6 @@ export const productSpecsMap: Record<string, ProductSpecTable> = {
   },
 
   "server-ups": {
-    // 출처: docs/제품 카다로그/PC 서버용 UPS.pdf 3p "SPECIFICATION" 표 중 타워형(비RM) 열만 발췌, PDF 원문 그대로(라벨/값 포함)
     labelHeader: "모델",
     columns: ["HP910", "HP920", "HP930", "HP960", "HP9100", "HP9120"],
     groups: [
@@ -359,7 +353,6 @@ export const productSpecsMap: Record<string, ProductSpecTable> = {
         rows: [
           { label: "온도", values: Array(6).fill("0~40℃") },
           { label: "습도", values: Array(6).fill("0~95%") },
-          // PDF 원문에는 '고도' 행에 아래 온도값이, '저장온도' 행에 '<1500m'이 표기되어 있음(원본 라벨-값 그대로 반영)
           { label: "고도", values: ["-25~55℃", "-25~55℃", "-25~55℃", "-0~40℃", "-0~40℃", "-0~40℃"] },
           { label: "저장온도", values: Array(6).fill("<1500m") },
         ],
@@ -383,7 +376,6 @@ export const productSpecsMap: Record<string, ProductSpecTable> = {
   },
 
   "server-ups-rm": {
-    // 출처: docs/제품 카다로그/PC 서버용 UPS.pdf 3p "HP900C-RM (RACK MOUNT-TYPE) SPECIFICATION" 표 중 RM(랙마운트) 열만 발췌, PDF 원문 그대로(라벨/값 포함)
     labelHeader: "모델",
     columns: ["HP910 | HP910-RM", "HP920 | HP920-RM", "HP930 | HP930-RM", "HP960 | HP960-RM", "HP9100 | HP9100-RM", "HP9120 | HP9120-RM"],
     groups: [
@@ -486,7 +478,6 @@ export const productSpecsMap: Record<string, ProductSpecTable> = {
         rows: [
           { label: "온도", values: Array(6).fill("0~40℃") },
           { label: "습도", values: Array(6).fill("0~95%") },
-          // PDF 원문에는 '고도' 행에 아래 온도값이, '저장온도' 행에 '<1500m'이 표기되어 있음(원본 라벨-값 그대로 반영)
           { label: "고도", values: ["-25~55℃", "-25~55℃", "-25~55℃", "-0~40℃", "-0~40℃", "-0~40℃"] },
           { label: "저장온도", values: Array(6).fill("<1500m") },
         ],
@@ -510,7 +501,6 @@ export const productSpecsMap: Record<string, ProductSpecTable> = {
   },
 
   "server-ups-hp3900c": {
-    // 출처: docs/제품 카다로그/PC 서버용 UPS.pdf 4p "HP3900C (TOWER-TYPE) SPECIFICATION" 표, PDF 원문 그대로(라벨/값 포함)
     labelHeader: "모델",
     columns: ["HP3910", "HP3915", "HP3920"],
     groups: [

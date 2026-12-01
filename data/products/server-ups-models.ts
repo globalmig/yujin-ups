@@ -1,6 +1,3 @@
-// PC서버용 UPS(server-ups) 카테고리의 모델 라인업 카드 데이터
-// /products/server-ups(목록) 페이지에서 카드로 노출되며, 클릭 시 /products/server-ups/[model] 상세 페이지로 이동합니다.
-
 export interface ServerUpsModel {
   id: string;
   badge: string;

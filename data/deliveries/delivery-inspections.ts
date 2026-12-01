@@ -1,5 +1,3 @@
-// 출처: docs/납품검수확인서(전체)-1.pdf
-
 export type InspectionCategory =
   | "건물·시설"
   | "공공·연구·행정"
@@ -12,7 +10,6 @@ export interface InspectionDocument {
   certNo: string;
   part: number;
   totalParts: number;
-  /** 같은 묶음 안에서 장(페이지)마다 현장명이 다르게 표기된 경우에만 사용 */
   site?: string;
 }
 
@@ -23,7 +20,6 @@ export interface DeliveryInspection {
 }
 
 export const deliveryInspections: DeliveryInspection[] = [
-  // 건물·시설 (11곳 / 12장)
   { category: "건물·시설", client: "강남구 역삼동 797-27", documents: [{ certNo: "003", part: 1, totalParts: 1 }] },
   { category: "건물·시설", client: "나라키움 역삼A빌딩 102호", documents: [{ certNo: "009", part: 1, totalParts: 1 }] },
   { category: "건물·시설", client: "대우트럼프월드2차", documents: [{ certNo: "001", part: 1, totalParts: 1 }] },
@@ -43,7 +39,6 @@ export const deliveryInspections: DeliveryInspection[] = [
   { category: "건물·시설", client: "평창휴게소(상행선)", documents: [{ certNo: "048", part: 1, totalParts: 1 }] },
   { category: "건물·시설", client: "해성제2빌딩", documents: [{ certNo: "040", part: 1, totalParts: 1 }] },
 
-  // 공공·연구·행정 (12곳 / 12장)
   { category: "공공·연구·행정", client: "강동수도사업소", documents: [{ certNo: "059", part: 1, totalParts: 1 }] },
   { category: "공공·연구·행정", client: "강원도 동해시 해군1함대", documents: [{ certNo: "022", part: 1, totalParts: 1 }] },
   { category: "공공·연구·행정", client: "기초과학연구원", documents: [{ certNo: "019", part: 1, totalParts: 1 }] },
@@ -57,7 +52,6 @@ export const deliveryInspections: DeliveryInspection[] = [
   { category: "공공·연구·행정", client: "홍천읍 태학정수장", documents: [{ certNo: "047", part: 1, totalParts: 1 }] },
   { category: "공공·연구·행정", client: "화성시 수질복원센터", documents: [{ certNo: "002", part: 1, totalParts: 1 }] },
 
-  // 교육·대학·학교 (8곳 / 12장)
   { category: "교육·대학·학교", client: "가톨릭대학교 성신교정 전산실", documents: [{ certNo: "026", part: 1, totalParts: 1 }] },
   { category: "교육·대학·학교", client: "광주과학기술원", documents: [{ certNo: "056", part: 1, totalParts: 1 }] },
   {
@@ -89,7 +83,6 @@ export const deliveryInspections: DeliveryInspection[] = [
   },
   { category: "교육·대학·학교", client: "아주대학교 레이저연구실", documents: [{ certNo: "053", part: 1, totalParts: 1 }] },
 
-  // 산업·기업 (17곳 / 21장)
   { category: "산업·기업", client: "(주)LIG건설", documents: [{ certNo: "020", part: 1, totalParts: 1 }] },
   { category: "산업·기업", client: "경남에너지 진영지구정압기", documents: [{ certNo: "068", part: 1, totalParts: 1 }] },
   { category: "산업·기업", client: "(주)나르샤팜 경기광주 물류센터", documents: [{ certNo: "070", part: 1, totalParts: 1 }] },
@@ -136,7 +129,6 @@ export const deliveryInspections: DeliveryInspection[] = [
   },
   { category: "산업·기업", client: "한화큐셀(진천사업장)", documents: [{ certNo: "025", part: 1, totalParts: 1 }] },
 
-  // 의료·병원 (6곳 / 6장)
   { category: "의료·병원", client: "SNU서울병원", documents: [{ certNo: "071", part: 1, totalParts: 1 }] },
   { category: "의료·병원", client: "더좋은병원", documents: [{ certNo: "010", part: 1, totalParts: 1 }] },
   { category: "의료·병원", client: "더좋은요양병원", documents: [{ certNo: "032", part: 1, totalParts: 1 }] },
@@ -144,7 +136,6 @@ export const deliveryInspections: DeliveryInspection[] = [
   { category: "의료·병원", client: "세인트마리여성병원", documents: [{ certNo: "055", part: 1, totalParts: 1 }] },
   { category: "의료·병원", client: "좋은아침병원", documents: [{ certNo: "012", part: 1, totalParts: 1 }] },
 
-  // 금융·은행·농협·수협·새마을금고 (6곳 / 10장)
   { category: "금융·은행·농협·수협·새마을금고", client: "가평군 새마을금고", documents: [{ certNo: "041", part: 1, totalParts: 1 }] },
   { category: "금융·은행·농협·수협·새마을금고", client: "금천남부새마을금고 중앙지점", documents: [{ certNo: "039", part: 1, totalParts: 1 }] },
   {

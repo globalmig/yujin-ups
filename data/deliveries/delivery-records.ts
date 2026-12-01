@@ -1,5 +1,3 @@
-// 출처: docs/납품실적(전체)-1.pdf
-
 export type DeliveryField = "교육" | "산업·기업" | "공공·연구" | "의료";
 
 export interface DeliveryRecord {
@@ -11,7 +9,6 @@ export interface DeliveryRecord {
 }
 
 export const deliveryRecords: DeliveryRecord[] = [
-  // 교육 (19개 항목 / 16곳)
   { field: "교육", client: "강남대학교", item: "UPS", spec: "3상 30kVA", quantity: "1 SET" },
   { field: "교육", client: "강릉대학교", item: "UPS", spec: "1상 10kVA", quantity: "3 SET" },
   { field: "교육", client: "강원대학교", item: "UPS", spec: "1상 10kVA", quantity: "3 SET" },
@@ -32,7 +29,6 @@ export const deliveryRecords: DeliveryRecord[] = [
   { field: "교육", client: "한국외국어대학교", item: "UPS", spec: "3상 20kVA", quantity: "1 SET" },
   { field: "교육", client: "홍익대학교", item: "UPS", spec: "1상 10kVA", quantity: "1 SET" },
 
-  // 산업·기업 (23개 항목 / 23곳)
   { field: "산업·기업", client: "(주)비전과학서울", item: "UPS", spec: "3상 40kVA / 80kVA", quantity: "각 1 SET" },
   { field: "산업·기업", client: "(주)우영", item: "UPS/AVR", spec: "3상 30kVA / 40kVA", quantity: "2 SET" },
   { field: "산업·기업", client: "LG디스플레이 제2공장", item: "UPS", spec: "3상 80kVA", quantity: "3 SET" },
@@ -57,7 +53,6 @@ export const deliveryRecords: DeliveryRecord[] = [
   { field: "산업·기업", client: "한화큐셀(진천사업장)", item: "UPS", spec: "3상 80kVA", quantity: "1 SET" },
   { field: "산업·기업", client: "현대그룹 다이모스(주)", item: "UPS", spec: "3상 130kVA", quantity: "1 SET" },
 
-  // 공공·연구 (13개 항목 / 13곳)
   { field: "공공·연구", client: "KOICA(한국국제협력단)", item: "UPS", spec: "1상 3kVA / 5kVA", quantity: "54대" },
   { field: "공공·연구", client: "광명시청", item: "UPS", spec: "3상 30kVA", quantity: "1 SET" },
   { field: "공공·연구", client: "국립보건원", item: "UPS", spec: "3상 50 / 80 / 60kVA", quantity: "각 1 SET" },
@@ -72,7 +67,6 @@ export const deliveryRecords: DeliveryRecord[] = [
   { field: "공공·연구", client: "한국해양연구원", item: "UPS", spec: "3상 80kVA", quantity: "1대" },
   { field: "공공·연구", client: "화성시청", item: "UPS", spec: "3상 30kVA", quantity: "1 SET" },
 
-  // 의료 (6개 항목 / 6곳)
   { field: "의료", client: "동의성단원병원(안산)", item: "UPS", spec: "3상 50kVA", quantity: "1 SET" },
   { field: "의료", client: "부천병원", item: "UPS", spec: "1상 10kVA", quantity: "8 SET" },
   { field: "의료", client: "안산중앙병원", item: "UPS", spec: "3상 40, 20, 15kVA", quantity: "각 1 SET" },

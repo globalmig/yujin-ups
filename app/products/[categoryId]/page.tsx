@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  // server-ups는 app/products/server-ups 하위 정적 라우트(목록 + 모델별 상세)에서 전담합니다.
   return categories
     .filter((cat) => cat.id !== "server-ups")
     .flatMap((cat) => {
@@ -50,8 +49,7 @@ export async function generateStaticParams() {
 
 export default async function CategoryPage({ params }: Props) {
   const { categoryId } = await params;
-
-  // 부모 카테고리 접근 시 첫 번째 하위 카테고리로 리다이렉트
+  
   const topLevel = categories.find((c) => c.id === categoryId);
   if (topLevel?.children && !topLevel.selfPage) {
     redirect(`/products/${topLevel.children[0].id}`);

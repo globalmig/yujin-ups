@@ -1,6 +1,3 @@
-// 출처: docs/제품 카다로그/PC 서버용 UPS.pdf 2페이지 "Battery Pack 장착예(디스플레이)" · "후면" 안내
-// 해당 카탈로그가 있는 카테고리만 정의하며, 없는 카테고리는 섹션 자체가 렌더링되지 않습니다.
-
 export interface DisplayRearItem {
   number: number;
   label: string;

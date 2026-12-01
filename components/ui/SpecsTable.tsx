@@ -75,9 +75,8 @@ export default function SpecsTable({ table }: { table: ProductSpecTable }) {
               key={col}
               type="button"
               onClick={() => setSelected(i)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                i === selected ? "bg-blue text-white" : "bg-surface text-muted border border-line hover:border-blue hover:text-blue"
-              }`}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${i === selected ? "bg-blue text-white" : "bg-surface text-muted border border-line hover:border-blue hover:text-blue"
+                }`}
             >
               {col}
             </button>
@@ -88,36 +87,36 @@ export default function SpecsTable({ table }: { table: ProductSpecTable }) {
 
       {/* 데스크톱: 전체 제원표 */}
       <div className="hidden lg:block lg:max-w-250 lg:mx-auto rounded-md border border-line">
-      <table className="w-full border-collapse lg:table-fixed">
-        <colgroup>
-          <col style={{ width: `${labelColWidth}%` }} />
-          <col style={{ width: `${labelColWidth}%` }} />
-          {columns.map((col) => (
-            <col key={col} style={{ width: `${dataColWidth}%` }} />
-          ))}
-        </colgroup>
-        <thead>
-          <tr className="bg-navy border-b border-white/20">
-            {labelHeaders ? (
-              <>
-                <th className={headerCellClass}>{labelHeaders[0]}</th>
-                <th className={headerCellClass}>{labelHeaders[1]}</th>
-              </>
-            ) : (
-              <th className={headerCellClass} colSpan={2}>
-                {labelHeader}
-              </th>
-            )}
+        <table className="w-full border-collapse lg:table-fixed">
+          <colgroup>
+            <col style={{ width: `${labelColWidth}%` }} />
+            <col style={{ width: `${labelColWidth}%` }} />
             {columns.map((col) => (
-              <th key={col} className={headerCellClass}>
-                {col}
-              </th>
+              <col key={col} style={{ width: `${dataColWidth}%` }} />
             ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {"rows" in table
-            ? table.rows.map((row, ri) => (
+          </colgroup>
+          <thead>
+            <tr className="bg-navy border-b border-white/20">
+              {labelHeaders ? (
+                <>
+                  <th className={headerCellClass}>{labelHeaders[0]}</th>
+                  <th className={headerCellClass}>{labelHeaders[1]}</th>
+                </>
+              ) : (
+                <th className={headerCellClass} colSpan={2}>
+                  {labelHeader}
+                </th>
+              )}
+              {columns.map((col) => (
+                <th key={col} className={headerCellClass}>
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {"rows" in table
+              ? table.rows.map((row, ri) => (
                 <tr key={ri} className="hover:bg-surface/60 transition-colors">
                   <td className={itemLabelClass} colSpan={2}>
                     {row.label}
@@ -129,7 +128,7 @@ export default function SpecsTable({ table }: { table: ProductSpecTable }) {
                   ))}
                 </tr>
               ))
-            : table.groups.map((group, gi) => (
+              : table.groups.map((group, gi) => (
                 <Fragment key={gi}>
                   {group.band && (
                     <tr className="border-y border-line">
@@ -160,8 +159,8 @@ export default function SpecsTable({ table }: { table: ProductSpecTable }) {
                   })}
                 </Fragment>
               ))}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
       </div>
     </>
   );

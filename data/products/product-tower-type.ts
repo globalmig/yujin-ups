@@ -1,9 +1,4 @@
-// 출처: docs/제품 카다로그/PC 서버용 UPS.pdf 1·2·4페이지 "KEY FEATURES" / "HP900C / HP3900C (TOWER-TYPE)" 주요특징
-// 해당 카탈로그가 있는 카테고리만 정의하며, 없는 카테고리는 섹션 자체가 렌더링되지 않습니다.
-// 조회 키는 기본적으로 categoryId이며, 같은 카테고리에 모델이 여러 개인 경우(server-ups-hp3900c 등) towerKey로 구분합니다.
-
 export interface ProductTowerTypeGroup {
-  /** 항목을 묶는 소제목(굵은 네이비 색상으로 강조) */
   label: string;
   items: string[];
 }

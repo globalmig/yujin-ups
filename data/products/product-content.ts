@@ -1,6 +1,3 @@
-// 출처: public/image/products/<folder>/ 내 제품별 상세페이지 디자인 이미지(1_product-profile 등)의 실제 카피를 정리
-// 대상 카테고리는 lib/products.ts의 categories / productImageMap과 1:1로 대응됨
-
 export interface ProductHighlight {
   value: string;
   label: string;
@@ -25,19 +22,13 @@ export interface ProductContent {
     title: string;
     description: string;
     highlights: ProductHighlight[];
-    /** 입출력 방식 (예: "단상 입력 · 단상 출력"). 지정 시 제품 사진 중심의 상세 Hero 레이아웃을 사용 */
     ioType?: string;
-    /** 용량 라인업 범위 (예: "3~15kVA") */
     capacityRange?: string;
-    /** Hero에 노출할 실제 제품 컷아웃 사진 (흰 배경 누끼컷 권장) */
     heroImage?: string;
-    /** 카탈로그 PDF 경로 (public/catalogs). 없으면 버튼 미노출 */
     catalogHref?: string;
   };
   featureBar: ProductFeatureBarItem[];
-  /** 제품 특징 섹션(사진 | 특징 목록)에서 사용하는 대표 제품 사진 */
   image: string;
-  /** 제품 특징 섹션에서 대표 사진 바로 아래에 추가로 보여줄 사진(예: 후면 사진) */
   secondaryImage?: string;
   features: {
     description: string;

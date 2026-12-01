@@ -14,24 +14,31 @@ const lineup = [
   },
   {
     title: "삼상 / 단상 UPS",
-    range: "10 ~ 30kVA",
+    range: "0 ~ 50kVA",
     desc: "확장성, 이중화 지원",
     image: "/image/products/spt-3000.png",
     href: "/products/three-single-ups",
   },
   {
     title: "삼상 / 삼상 UPS",
-    range: "10 ~ 120kVA",
+    range: "10 ~ 200kVA",
     desc: "데이터센터, 대형 설비용",
     image: "/image/products/UPS-3상-3상(2대)-1.png",
     href: "/products/three-three-ups",
   },
   {
-    title: "산업용 / 특수 UPS",
+    title: "주파수 변환기",
     range: "맞춤형 설계",
-    desc: "특수 환경 및 산업용",
+    desc: "주파수 변환, 수출입 설비 대응",
     image: "/image/products/NFS-2000.png",
     href: "/products/frequency",
+  },
+  {
+    title: "자동 전압 조정기 (AVR)",
+    range: "맞춤형 설계",
+    desc: "전압 변동 보정, 정밀 기기 보호",
+    image: "/image/products/avr.png",
+    href: "/products/avr",
   },
 ];
 
@@ -40,7 +47,7 @@ export default function ProductLineupSection() {
     <section className="py-16 md:py-30 bg-surface">
       <Container>
         <SectionTitle eyebrow="PRODUCT LINEUP" title="제품 라인업" description="용량과 요구사항에 맞는 최적의 UPS 솔루션을 제공합니다." />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
           {lineup.map((item) => (
             <Link
               key={item.title}

@@ -17,7 +17,6 @@ const categories: InspectionCategory[] = [
 
 const PAGE_SIZE = 12;
 
-/** 분야별로 번갈아 섞어서, 특정 분야가 앞쪽에 몰리지 않고 고르게 노출되도록 함 */
 function interleaveByCategory(groups: typeof deliveryInspections): typeof deliveryInspections {
   const buckets = categories.map((category) => groups.filter((g) => g.category === category));
   const result: typeof deliveryInspections = [];

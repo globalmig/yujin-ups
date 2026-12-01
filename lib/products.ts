@@ -96,7 +96,6 @@ export const getImageSrc = (folder: string, filename: string) => `/image/product
 
 type DisplayImageEntry = { folder: string; filename: string; alt: string };
 
-// categoryId별 "디스플레이 상세보기" 하위 페이지(예: /products/three-three-ups/display)에서 사용하는 이미지
 export const productDisplayImageMap: Record<string, DisplayImageEntry> = {
   "three-three-ups": {
     folder: "SPT-3300_three-three-ups",

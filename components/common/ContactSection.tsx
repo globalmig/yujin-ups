@@ -11,7 +11,6 @@ export default function ContactSection() {
         }}
       />
 
-      {/* Decorative circles */}
       <div className="absolute -top-15 -right-15 w-80 h-80 rounded-full border border-white/10" />
       <div className="absolute -top-7.5 -right-7.5 w-60 h-60 rounded-full border border-white/10" />
 

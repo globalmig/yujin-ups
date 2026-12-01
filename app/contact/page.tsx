@@ -13,7 +13,6 @@ export default function ContactPage() {
         description="제품 사양과 요구 조건을 남겨주시면 담당자가 신속하게 답변드립니다."
       />
 
-      {/* form section */}
       <section className="py-20 bg-white">
         <div className="max-w-275 mx-auto px-6">
           <Suspense fallback={null}>

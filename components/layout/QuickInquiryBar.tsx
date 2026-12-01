@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { isQuickInquiryBarHidden } from "./quickInquiryVisibility";
 
 const INITIAL_FORM = { name: "", tel: "" };
@@ -11,8 +11,8 @@ type FormState = typeof INITIAL_FORM;
 
 export default function QuickInquiryBar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [submitting, setSubmitting] = useState(false);
   const [mobileFormOpen, setMobileFormOpen] = useState(false);
 
   if (isQuickInquiryBarHidden(pathname)) return null;
@@ -26,7 +26,7 @@ export default function QuickInquiryBar() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const missing: string[] = [];
     if (!form.name.trim()) missing.push("상호명/담당자");
@@ -37,22 +37,8 @@ export default function QuickInquiryBar() {
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/quick-inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("서버 오류");
-      alert("문의가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.");
-      setForm(INITIAL_FORM);
-      setMobileFormOpen(false);
-    } catch {
-      alert("문의 접수 중 오류가 발생했습니다. 다시 시도해 주세요.");
-    } finally {
-      setSubmitting(false);
-    }
+    const params = new URLSearchParams({ name: form.name, tel: form.tel });
+    router.push(`/support?${params.toString()}`);
   };
 
   const formFields = (
@@ -81,10 +67,9 @@ export default function QuickInquiryBar() {
       />
       <button
         type="submit"
-        disabled={submitting}
-        className="shrink-0 inline-flex items-center justify-center min-h-10 bg-blue text-white px-6 rounded text-sm font-bold transition-colors hover:bg-blue-dark disabled:opacity-60 disabled:cursor-not-allowed"
+        className="shrink-0 inline-flex items-center justify-center min-h-10 bg-blue text-white px-6 rounded text-sm font-bold transition-colors hover:bg-blue-dark"
       >
-        {submitting ? "접수 중..." : "문의하기"}
+        문의하기
       </button>
     </>
   );
