@@ -8,10 +8,10 @@ export interface Project {
 
 export const projects: Project[] = [
   { image: "/image/home/project-bank.jpg", alt: "금융기관 UPS 납품 현장", name: "하나HSBC생명보험(주)", spec: "60kVA", field: "금융기관" },
-  { image: "/image/home/project-datacenter.png", alt: "데이터센터 UPS 납품 현장", name: "다음커뮤니케이션", spec: "100kVA", field: "데이터센터" },
-  { image: "/image/home/project-university.png", alt: "대학교 UPS 납품 현장", name: "중앙대학교", spec: "50kVA", field: "공공기관" },
-  { image: "/image/home/project-factory.png", alt: "공장 UPS 납품 현장", name: "LG디스플레이 제2공장", spec: "80kVA", field: "산업현장" },
-  { image: "/image/home/project-public.png", alt: "공공기관 UPS 납품 현장", name: "화성시청", spec: "30kVA", field: "공공기관" },
+  { image: "/image/home/project-datacenter.png", alt: "데이터센터 UPS 납품 현장", name: "KTX 천안아산역 전산실", spec: "200kVA", field: "데이터센터" },
+  { image: "/image/home/project-university.png", alt: "대학교 UPS 납품 현장", name: "한화큐셀 진천 사업장", spec: "80kVA", field: "공공기관" },
+  { image: "/image/home/project-factory.png", alt: "공장 UPS 납품 현장", name: "근로복지공단", spec: "50kVA", field: "산업현장" },
+  { image: "/image/home/project-public.png", alt: "공공기관 UPS 납품 현장", name: "서울 메트로 지하철 2호선", spec: "20kVA", field: "공공기관" },
 ];
 
 export interface FieldSummary {

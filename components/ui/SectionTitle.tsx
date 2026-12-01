@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export default function SectionTitle({
   eyebrow,
   title,
@@ -7,7 +9,7 @@ export default function SectionTitle({
 }: {
   eyebrow?: string;
   title: string;
-  description?: string;
+  description?: ReactNode;
   light?: boolean;
   align?: "center" | "left";
 }) {

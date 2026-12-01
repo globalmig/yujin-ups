@@ -4,6 +4,8 @@ import ProductDetailHero from "@/components/products/ProductDetailHero";
 import ProductFeatureBar from "@/components/products/ProductFeatureBar";
 import ProductWhyUsSection from "@/components/products/ProductWhyUsSection";
 import ProductFeaturesSection from "@/components/products/ProductFeaturesSection";
+import ProductAvrFeaturesSection from "@/components/products/ProductAvrFeaturesSection";
+import ProductAvrFieldCasesSection from "@/components/products/ProductAvrFieldCasesSection";
 import ProductRearConfigSection from "@/components/products/ProductRearConfigSection";
 import ProductStrengthPointsSection from "@/components/products/ProductStrengthPointsSection";
 import ProductSpecsSection from "@/components/products/ProductSpecsSection";
@@ -62,10 +64,17 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <ProductDetailHero categoryId={categoryId} />
       <ProductFeatureBar categoryId={categoryId} />
-      <ProductWhyUsSection />
-      <ProductFeaturesSection categoryId={categoryId} />
+      <ProductWhyUsSection categoryId={categoryId} />
+      {categoryId === "avr" ? (
+        <>
+          <ProductAvrFeaturesSection />
+          <ProductAvrFieldCasesSection />
+        </>
+      ) : (
+        <ProductFeaturesSection categoryId={categoryId} />
+      )}
       <ProductRearConfigSection categoryId={categoryId} />
-      <ProductStrengthPointsSection categoryId={categoryId} />
+      {categoryId !== "avr" && <ProductStrengthPointsSection categoryId={categoryId} />}
       <ProductSpecsSection categoryId={categoryId} />
       <ProductFieldsSection categoryId={categoryId} />
       <ProductLineupSection />

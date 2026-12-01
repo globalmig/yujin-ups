@@ -45,7 +45,9 @@ const stats = [
   { icon: CheckShieldIcon, value: "100%", label: "국내 설계 · 제작 · 검수" },
 ];
 
-export default function ProductWhyUsSection() {
+export default function ProductWhyUsSection({ categoryId }: { categoryId?: string }) {
+  const productLabel = categoryId === "avr" ? "AVR을" : "UPS를";
+
   return (
     <section className="py-16 md:py-30 bg-white">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -54,7 +56,7 @@ export default function ProductWhyUsSection() {
           <h2 className="text-2xl md:text-[40px] font-bold text-navy leading-snug mb-4">
             왜 <span className="text-blue">유진전원시스템</span>의
             <br />
-            UPS를 선택해야 할까요?
+            {productLabel} 선택해야 할까요?
           </h2>
           <p className="text-lg md:text-xl text-muted leading-relaxed mb-8">
             30년 기술력과 현장 경험으로 검증된 안정성과 신뢰성, 차별화된
