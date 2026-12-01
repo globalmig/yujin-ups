@@ -91,8 +91,8 @@ export default function ProductAvrFeaturesSection() {
             <div
               className={
                 reverseLayout
-                  ? "absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-navy-dark/70 from-40% via-navy-dark/70 via-60% to-transparent"
-                  : "absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-navy-dark from-40% via-navy-dark via-60% to-transparent"
+                  ? "absolute inset-0 bg-linear-to-t lg:bg-linear-to-l from-navy-dark/70 from-40% via-navy-dark/70 via-60% to-transparent"
+                  : "absolute inset-0 bg-linear-to-b lg:bg-linear-to-r from-navy-dark from-40% via-navy-dark via-60% to-transparent"
               }
             />
             <Container className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">

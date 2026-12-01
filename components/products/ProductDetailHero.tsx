@@ -141,7 +141,7 @@ export default function ProductDetailHero({ categoryId }: { categoryId: string }
                   rel="noopener noreferrer"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border border-white/30 text-white px-5 py-2.5 md:px-6 md:py-3 rounded-full text-sm font-bold hover:bg-white/10 transition-colors"
                 >
-                  Catalog PDF (EN)
+                  카달로그 PDF (영문)
                 </Link>
               )}
             </div>

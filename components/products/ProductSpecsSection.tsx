@@ -4,7 +4,7 @@ import SpecsTable from "@/components/ui/SpecsTable";
 import { productContentMap } from "@/data/products/product-content";
 import { productSpecsMap } from "@/data/products/product-specs";
 
-interface ProductSpecsSectionProps {
+interface ProductSpecsSectionProps { 
   categoryId: string;
   specKey?: string;
   titleOverride?: string;

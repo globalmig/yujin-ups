@@ -128,7 +128,7 @@ export const productContentMap: Record<string, ProductContent> = {
       ],
       ioType: "삼상 입력 · 삼상 출력",
       capacityRange: "10~120kVA",
-      heroImage: "/image/products/three-three-ups-feature.png",
+      heroImage: "/image/products/UPS-200KVA(KTX-천안아산역-전산실).png",
       catalogHref: "/catalogs/spt-3300-catalog.pdf",
     },
     featureBar: [
@@ -137,7 +137,7 @@ export const productContentMap: Record<string, ProductContent> = {
       { icon: "server", title: "병렬 확장으로 용량 증설", desc: "최대 6대 병렬 운전으로 대용량 부하에도 대응" },
       { icon: "clock", title: "자가 진단 & 스마트 팬 제어", desc: "축전지 자가 진단과 온도별 스마트 팬 제어로 무중단 운영" },
     ],
-    image: "/image/products/UPS-200KVA(KTX-천안아산역-전산실).png",
+    image: "/image/products/UPS-3상-3상(2대)-1.png",
     features: {
       description: "3상 입력 · 3상 출력 구조의 온라인 UPS로, 이중화 설계와 다양한 관리 기능으로 고신뢰 운영을 지원합니다.",
       items: [
